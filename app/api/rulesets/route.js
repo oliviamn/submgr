@@ -55,17 +55,18 @@ export async function POST(request) {
       const skipProxy = Array.isArray(generalRules.skip_proxy) ? generalRules.skip_proxy.filter(Boolean) : [];
       const tunExcludedRoutes = Array.isArray(generalRules.tun_excluded_routes) ? generalRules.tun_excluded_routes.filter(Boolean) : [];
       const alwaysRealIp = Array.isArray(generalRules.always_real_ip) ? generalRules.always_real_ip.filter(Boolean) : [];
+      const host = Array.isArray(generalRules.host) ? generalRules.host.filter(Boolean) : [];
 
-      if (skipProxy.length === 0 && tunExcludedRoutes.length === 0 && alwaysRealIp.length === 0) {
+      if (skipProxy.length === 0 && tunExcludedRoutes.length === 0 && alwaysRealIp.length === 0 && host.length === 0) {
         return NextResponse.json({
-          error: 'General rule sets need at least one skip-proxy, tun-excluded-routes or always-real-ip entry',
+          error: 'General rule sets need at least one skip-proxy, tun-excluded-routes, always-real-ip or host entry',
         }, {
           status: 400,
           headers: corsHeaders,
         });
       }
 
-      ruleSet.rules = { general: { skip_proxy: skipProxy, tun_excluded_routes: tunExcludedRoutes, always_real_ip: alwaysRealIp } };
+      ruleSet.rules = { general: { skip_proxy: skipProxy, tun_excluded_routes: tunExcludedRoutes, always_real_ip: alwaysRealIp, host } };
     } else {
       ruleSet.kind = 'routing';
       if (ruleSet.rules) {

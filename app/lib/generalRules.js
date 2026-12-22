@@ -10,6 +10,7 @@ export function resolveGeneralRules(providerRuleSets = [], { includeDefaults = t
     const skipProxy = [];
     const tunExcludedRoutes = [];
     const alwaysRealIp = [];
+    const host = [];
 
     const appendAll = (target, values = []) => {
         values.forEach(value => {
@@ -27,15 +28,17 @@ export function resolveGeneralRules(providerRuleSets = [], { includeDefaults = t
         appendAll(skipProxy, DEFAULT_GENERAL_RULES.skip_proxy);
         appendAll(tunExcludedRoutes, DEFAULT_GENERAL_RULES.tun_excluded_routes);
         appendAll(alwaysRealIp, DEFAULT_GENERAL_RULES.always_real_ip);
+        appendAll(host, DEFAULT_GENERAL_RULES.host);
     }
 
     (providerRuleSets || []).filter(isGeneralRuleSet).forEach(ruleSet => {
         appendAll(skipProxy, ruleSet.rules?.general?.skip_proxy);
         appendAll(tunExcludedRoutes, ruleSet.rules?.general?.tun_excluded_routes);
         appendAll(alwaysRealIp, ruleSet.rules?.general?.always_real_ip);
+        appendAll(host, ruleSet.rules?.general?.host);
     });
 
-    return { skip_proxy: skipProxy, tun_excluded_routes: tunExcludedRoutes, always_real_ip: alwaysRealIp };
+    return { skip_proxy: skipProxy, tun_excluded_routes: tunExcludedRoutes, always_real_ip: alwaysRealIp, host };
 }
 
 // Surge: emit all keys into [General]. An explicit skip-proxy line replaces
@@ -56,11 +59,23 @@ export function applySurgeGeneralRules(general = {}, resolved = {}) {
     return general;
 }
 
+// Surge: host entries are raw `pattern = value` lines (IP or `server:x.x.x.x`,
+// e.g. `*.ts.net = server:100.100.100.100` for Tailscale MagicDNS) emitted as
+// the [Host] section by the Surge builder.
+export function applySurgeHostRules(config = {}, resolved = {}) {
+    if ((resolved.host || []).length > 0) {
+        config.host = resolved.host;
+    }
+
+    return config;
+}
+
 // sing-box: only tun_excluded_routes maps to a core option (tun inbound
 // route_exclude_address). skip_proxy domains have no core equivalent
 // (platform.http_proxy.bypass_domain is Apple-GUI-only), so they are dropped.
 // always_real_ip is also dropped: fake-ip in sing-box is opt-in per DNS rule,
-// not a global filter list.
+// not a global filter list. host entries are dropped: sing-box dns hosts are
+// configured per DNS server, not as a global section.
 export function applySingboxGeneralRules(config = {}, resolved = {}) {
     const tunInbound = (config.inbounds || []).find(inbound => inbound?.type === 'tun');
     if (!tunInbound) {
