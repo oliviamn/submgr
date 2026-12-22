@@ -557,8 +557,8 @@ export const CLASH_CONFIG = {
 	'proxy-groups': []
 };
 
-// General rules (skip-proxy / tun-excluded-routes / always-real-ip) applied
-// by default, extended by selected general rule sets in the builders.
+// General rules (skip-proxy / tun-excluded-routes / always-real-ip / host)
+// applied by default, extended by selected general rule sets in the builders.
 export const DEFAULT_GENERAL_RULES = {
 	skip_proxy: [
 		'127.0.0.1',
@@ -594,7 +594,8 @@ export const DEFAULT_GENERAL_RULES = {
 		'*.prod.cloud.netflix.com',
 		'appboot.netflix.com',
 		'*-appboot.netflix.com'
-	]
+	],
+	host: []
 };
 
 export const SURGE_CONFIG = {

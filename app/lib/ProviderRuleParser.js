@@ -104,6 +104,7 @@ function normalizeRuleSets(ruleSets = []) {
           skip_proxy: uniqueStrings(ruleSet.rules?.general?.skip_proxy),
           tun_excluded_routes: uniqueStrings(ruleSet.rules?.general?.tun_excluded_routes),
           always_real_ip: uniqueStrings(ruleSet.rules?.general?.always_real_ip),
+          host: uniqueStrings(ruleSet.rules?.general?.host),
         },
       },
     }))
@@ -121,7 +122,8 @@ function normalizeRuleSets(ruleSets = []) {
       const hasGeneralRules =
         ruleSet.rules.general.skip_proxy.length > 0 ||
         ruleSet.rules.general.tun_excluded_routes.length > 0 ||
-        ruleSet.rules.general.always_real_ip.length > 0;
+        ruleSet.rules.general.always_real_ip.length > 0 ||
+        ruleSet.rules.general.host.length > 0;
 
       if (!ruleSet.name) {
         return false;
@@ -311,11 +313,11 @@ export class ProviderRuleParser {
   }
 
   // Extract skip-proxy / tun-excluded-routes (and legacy bypass-tun) /
-  // always-real-ip from the Surge [General] section into a single general
-  // rule set.
+  // always-real-ip from the Surge [General] section, plus raw [Host] lines,
+  // into a single general rule set.
   static extractSurgeGeneralRuleSet(parsedConfig) {
     const lines = parsedConfig.sections?.General || parsedConfig.sections?.GENERAL || [];
-    const general = { skip_proxy: [], tun_excluded_routes: [], always_real_ip: [] };
+    const general = { skip_proxy: [], tun_excluded_routes: [], always_real_ip: [], host: [] };
 
     lines.forEach(line => {
       const separatorIndex = line.indexOf('=');
@@ -342,7 +344,15 @@ export class ProviderRuleParser {
     general.tun_excluded_routes = uniqueStrings(general.tun_excluded_routes);
     general.always_real_ip = uniqueStrings(general.always_real_ip);
 
-    if (general.skip_proxy.length === 0 && general.tun_excluded_routes.length === 0 && general.always_real_ip.length === 0) {
+    const hostLines = parsedConfig.sections?.Host || parsedConfig.sections?.HOST || [];
+    hostLines.forEach(line => {
+      const trimmed = line.trim();
+      if (trimmed && trimmed.includes('=') && !general.host.includes(trimmed)) {
+        general.host.push(trimmed);
+      }
+    });
+
+    if (general.skip_proxy.length === 0 && general.tun_excluded_routes.length === 0 && general.always_real_ip.length === 0 && general.host.length === 0) {
       return null;
     }
 

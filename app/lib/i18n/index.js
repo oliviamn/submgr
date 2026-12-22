@@ -112,10 +112,13 @@ const translations = {
     generalRuleTunRoutesPlaceholder: '例如：192.168.0.0/16, 10.0.0.0/8',
     generalRuleAlwaysRealIpLabel: 'Always Real IP（域名 / IP，逗号分隔）',
     generalRuleAlwaysRealIpPlaceholder: '例如：*.msftconnecttest.com, stun.l.google.com',
+    generalRuleHostLabel: 'Host 映射（域名 = IP 或 server:DNS，逗号分隔）',
+    generalRuleHostPlaceholder: '例如：*.ts.net = server:100.100.100.100, example.com = 1.2.3.4',
     generalRuleBadge: '通用',
     generalRuleSkipProxyShort: 'Skip-proxy',
     generalRuleTunRoutesShort: 'TUN 路由',
     generalRuleAlwaysRealIpShort: 'Real-IP',
+    generalRuleHostShort: 'Host',
     generalRuleInvalidCidr: 'TUN 排除路由必须是 CIDR 格式（例如 192.168.0.0/16）'
   },
   'en-US': {
@@ -228,10 +231,13 @@ const translations = {
     generalRuleTunRoutesPlaceholder: 'e.g., 192.168.0.0/16, 10.0.0.0/8',
     generalRuleAlwaysRealIpLabel: 'Always Real IP (domains / IPs, comma-separated)',
     generalRuleAlwaysRealIpPlaceholder: 'e.g., *.msftconnecttest.com, stun.l.google.com',
+    generalRuleHostLabel: 'Host Mappings (domain = IP or server:DNS, comma-separated)',
+    generalRuleHostPlaceholder: 'e.g., *.ts.net = server:100.100.100.100, example.com = 1.2.3.4',
     generalRuleBadge: 'General',
     generalRuleSkipProxyShort: 'Skip-proxy',
     generalRuleTunRoutesShort: 'TUN routes',
     generalRuleAlwaysRealIpShort: 'Real-IP',
+    generalRuleHostShort: 'Host',
     generalRuleInvalidCidr: 'TUN excluded routes must be CIDR entries (e.g., 192.168.0.0/16)'
   },
   'fa': {
@@ -323,10 +329,13 @@ const translations = {
     generalRuleTunRoutesPlaceholder: 'برای مثال: 192.168.0.0/16, 10.0.0.0/8',
     generalRuleAlwaysRealIpLabel: 'Always Real IP (دامنه‌ها / IP، جدا شده با کاما)',
     generalRuleAlwaysRealIpPlaceholder: 'برای مثال: *.msftconnecttest.com, stun.l.google.com',
+    generalRuleHostLabel: 'نگاشت‌های Host (دامنه = IP یا server:DNS، جدا شده با کاما)',
+    generalRuleHostPlaceholder: 'برای مثال: *.ts.net = server:100.100.100.100, example.com = 1.2.3.4',
     generalRuleBadge: 'عمومی',
     generalRuleSkipProxyShort: 'Skip-proxy',
     generalRuleTunRoutesShort: 'مسیرهای TUN',
     generalRuleAlwaysRealIpShort: 'Real-IP',
+    generalRuleHostShort: 'Host',
     generalRuleInvalidCidr: 'مسیرهای حذف‌شده TUN باید به فرمت CIDR باشند (مثلاً 192.168.0.0/16)'
   }
 };

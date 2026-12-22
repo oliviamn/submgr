@@ -1,6 +1,6 @@
 import { BaseConfigBuilder } from './BaseConfigBuilder.js';
 import { SURGE_CONFIG, SURGE_SITE_RULE_SET_BASEURL, SURGE_IP_RULE_SET_BASEURL, generateRules, getOutbounds, PREDEFINED_RULE_SETS } from './config.js';
-import { applySurgeGeneralRules, resolveGeneralRules } from './generalRules.js';
+import { applySurgeGeneralRules, applySurgeHostRules, resolveGeneralRules } from './generalRules.js';
 import { t } from './i18n/index.js';
 
 export class SurgeConfigBuilder extends BaseConfigBuilder {
@@ -202,11 +202,18 @@ export class SurgeConfigBuilder extends BaseConfigBuilder {
         }
 
         finalConfig.push('[General]');
+        const resolvedGeneralRules = resolveGeneralRules(this.getGeneralRuleSets());
         if (this.config.general) {
-            applySurgeGeneralRules(this.config.general, resolveGeneralRules(this.getGeneralRuleSets()));
+            applySurgeGeneralRules(this.config.general, resolvedGeneralRules);
             Object.entries(this.config.general).forEach(([key, value]) => {
                 finalConfig.push(`${key} = ${value}`);
             });
+        }
+
+        applySurgeHostRules(this.config, resolvedGeneralRules);
+        if (this.config.host?.length > 0) {
+            finalConfig.push('\n[Host]');
+            finalConfig.push(...this.config.host);
         }
 
         if (this.config.replica) {
